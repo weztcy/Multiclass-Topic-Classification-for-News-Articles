@@ -1,0 +1,55 @@
+{
+  "label_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "label_to_id": {
+    "World": 0,
+    "Sports": 1,
+    "Business": 2,
+    "Sci/Tech": 3
+  },
+  "id_to_label": {
+    "0": "World",
+    "1": "Sports",
+    "2": "Business",
+    "3": "Sci/Tech"
+  },
+  "baseline_model": {
+    "experiment_id": "baseline_mnb_word_1_2",
+    "path": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Multiclass Topic Classification for News Articles\\outputs\\models\\baseline.joblib",
+    "score_type": "class_probability",
+    "score_description": "Multinomial Naive Bayes posterior class probabilities (predict_proba, summing to 1.0).",
+    "params": {
+      "alpha": 1.0,
+      "word_max_features": 250000,
+      "word_min_df": 2
+    }
+  },
+  "selected_model": {
+    "experiment_id": "linearsvc_word_1_2_char_wb_3_5_C1.0",
+    "path": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Multiclass Topic Classification for News Articles\\outputs\\models\\selected_model.joblib",
+    "score_type": "svm_decision_margin",
+    "score_description": "Uncalibrated LinearSVC one-vs-rest decision margins (decision_function). Higher margin indicates greater distance on the positive side of the class hyperplane; values are not probabilities.",
+    "params": {
+      "C": 1.0,
+      "char_max_features": 250000,
+      "char_min_df": 5,
+      "max_iter": 3000,
+      "word_max_features": 250000,
+      "word_min_df": 2
+    }
+  },
+  "preprocessing": {
+    "steps": [
+      "Unicode NFKC normalization",
+      "Decode broken numeric entities (e.g., #39; -> ', #36; -> $)",
+      "html.unescape",
+      "Strip HTML markup tags while preserving bracketed tickers",
+      "Convert \\$ -> $ and remaining \\ -> space",
+      "Collapse repeated whitespace"
+    ]
+  }
+}

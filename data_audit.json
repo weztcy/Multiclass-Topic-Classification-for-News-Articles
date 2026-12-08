@@ -1,0 +1,486 @@
+{
+  "source": {
+    "repo": "fancyzhx/ag_news",
+    "config": "default",
+    "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+    "downloaded_at_utc": "2026-12-04T01:58:19.681744+00:00",
+    "schema": {
+      "text": "string",
+      "label": "ClassLabel",
+      "label_names": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ]
+    }
+  },
+  "split_id": "671603f4da42f9c2",
+  "seed": 42,
+  "val_fraction": 0.1,
+  "is_subset": false,
+  "subset_config": {
+    "max_train_rows": null,
+    "max_val_rows": null,
+    "max_test_rows": null
+  },
+  "raw_splits": {
+    "train": {
+      "num_rows": 120000,
+      "empty_text_count": 0,
+      "oov_label_count": 0,
+      "class_support": {
+        "World": 30000,
+        "Sports": 30000,
+        "Business": 30000,
+        "Sci/Tech": 30000
+      },
+      "char_length_stats": {
+        "count": 120000,
+        "min": 100,
+        "p05": 144.0,
+        "p25": 196.0,
+        "median": 232.0,
+        "mean": 236.477525,
+        "std": 66.50946420027535,
+        "p75": 266.0,
+        "p90": 300.0,
+        "p95": 343.0,
+        "p99": 464.0,
+        "max": 1012
+      },
+      "raw_word_length_stats": {
+        "count": 120000,
+        "min": 8,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.84745,
+        "std": 10.085203443535486,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 53.0,
+        "p99": 70.0,
+        "max": 177
+      },
+      "cleaned_word_length_stats": {
+        "count": 120000,
+        "min": 7,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.90770833333333,
+        "std": 10.144949839613002,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 53.0,
+        "p99": 70.0,
+        "max": 177
+      },
+      "unique_norm_keys": 119849,
+      "sample_examples": [
+        {
+          "row_index": 0,
+          "label_id": 2,
+          "label": "Business",
+          "text_preview": "Wall St. Bears Claw Back Into the Black (Reuters) Reuters - Short-sellers, Wall Street's dwindling\\band of ultra-cynics, are seeing green again."
+        },
+        {
+          "row_index": 1,
+          "label_id": 2,
+          "label": "Business",
+          "text_preview": "Carlyle Looks Toward Commercial Aerospace (Reuters) Reuters - Private investment firm Carlyle Group,\\which has a reputation for making well-timed and occasionally\\controversial plays in the defense industry, has quietly "
+        },
+        {
+          "row_index": 2,
+          "label_id": 2,
+          "label": "Business",
+          "text_preview": "Oil and Economy Cloud Stocks' Outlook (Reuters) Reuters - Soaring crude prices plus worries\\about the economy and the outlook for earnings are expected to\\hang over the stock market next week during the depth of the\\summ"
+        },
+        {
+          "row_index": 3,
+          "label_id": 2,
+          "label": "Business",
+          "text_preview": "Iraq Halts Oil Exports from Main Southern Pipeline (Reuters) Reuters - Authorities have halted oil export\\flows from the main pipeline in southern Iraq after\\intelligence showed a rebel militia could strike\\infrastructur"
+        },
+        {
+          "row_index": 4,
+          "label_id": 2,
+          "label": "Business",
+          "text_preview": "Oil prices soar to all-time record, posing new menace to US economy (AFP) AFP - Tearaway world oil prices, toppling records and straining wallets, present a new economic menace barely three months before the US president"
+        }
+      ]
+    },
+    "test": {
+      "num_rows": 7600,
+      "empty_text_count": 0,
+      "oov_label_count": 0,
+      "class_support": {
+        "World": 1900,
+        "Sports": 1900,
+        "Business": 1900,
+        "Sci/Tech": 1900
+      },
+      "char_length_stats": {
+        "count": 7600,
+        "min": 100,
+        "p05": 142.0,
+        "p25": 196.75,
+        "median": 231.0,
+        "mean": 235.2992105263158,
+        "std": 65.29772664220316,
+        "p75": 266.0,
+        "p90": 299.0,
+        "p95": 336.0,
+        "p99": 445.02000000000044,
+        "max": 892
+      },
+      "raw_word_length_stats": {
+        "count": 7600,
+        "min": 11,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.72236842105263,
+        "std": 10.12919307177618,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 52.0,
+        "p99": 69.0,
+        "max": 137
+      },
+      "cleaned_word_length_stats": {
+        "count": 7600,
+        "min": 11,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.78605263157895,
+        "std": 10.242199352491498,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 52.0,
+        "p99": 69.0,
+        "max": 137
+      },
+      "unique_norm_keys": 7600,
+      "sample_examples": [
+        {
+          "row_index": 0,
+          "label_id": 2,
+          "label": "Business",
+          "text_preview": "Fears for T N pension after talks Unions representing workers at Turner   Newall say they are 'disappointed' after talks with stricken parent firm Federal Mogul."
+        },
+        {
+          "row_index": 1,
+          "label_id": 3,
+          "label": "Sci/Tech",
+          "text_preview": "The Race is On: Second Private Team Sets Launch Date for Human Spaceflight (SPACE.com) SPACE.com - TORONTO, Canada -- A second\\team of rocketeers competing for the  #36;10 million Ansari X Prize, a contest for\\privately "
+        },
+        {
+          "row_index": 2,
+          "label_id": 3,
+          "label": "Sci/Tech",
+          "text_preview": "Ky. Company Wins Grant to Study Peptides (AP) AP - A company founded by a chemistry researcher at the University of Louisville won a grant to develop a method of producing better peptides, which are short chains of amino"
+        },
+        {
+          "row_index": 3,
+          "label_id": 3,
+          "label": "Sci/Tech",
+          "text_preview": "Prediction Unit Helps Forecast Wildfires (AP) AP - It's barely dawn when Mike Fitzpatrick starts his shift with a blur of colorful maps, figures and endless charts, but already he knows what the day will bring. Lightning"
+        },
+        {
+          "row_index": 4,
+          "label_id": 3,
+          "label": "Sci/Tech",
+          "text_preview": "Calif. Aims to Limit Farm-Related Smog (AP) AP - Southern California's smog-fighting agency went after emissions of the bovine variety Friday, adopting the nation's first rules to reduce air pollution from dairy cow manu"
+        }
+      ]
+    }
+  },
+  "leakage_and_duplicates": {
+    "normalization_rule": "Unicode NFKC + casefold + whitespace collapse",
+    "train_test_overlap_key_count": 10,
+    "train_test_overlap_train_row_count": 10,
+    "train_test_overlap_examples": [
+      {
+        "norm_key_preview": "action game 'halo 2' sold early on ebay (ap) ap - advance copies of the aliens-versus-space marines video game \"halo 2\" have already fetched as much as #36;265 ",
+        "train_rows": [
+          {
+            "row_index": 83489,
+            "label": "Sci/Tech"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 5171,
+            "label": "Sci/Tech"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "arsenal loses again in premier league arsenal dropped five points behind chelsea in the english premier league on sunday after losing 2-1 to liverpool on an inj",
+        "train_rows": [
+          {
+            "row_index": 103350,
+            "label": "Sports"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 6530,
+            "label": "Sports"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "boston marathon champ johnny kelley dies johnny kelley, a two-time boston marathon champion who became a beloved figure in the history of the race by running it",
+        "train_rows": [
+          {
+            "row_index": 53272,
+            "label": "Sports"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 3362,
+            "label": "Sports"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "china closes 1,600 internet cafes in crackdown china shut 1,600 internet cafes between february and august and imposed \\$12.1 million worth of fines for allowin",
+        "train_rows": [
+          {
+            "row_index": 78392,
+            "label": "Sci/Tech"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 4904,
+            "label": "Sci/Tech"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "china sighs in relief as yao scores high beijing (reuters) - china breathed a measured sigh of relief after the skills of its basketball giant yao ming dwarfed ",
+        "train_rows": [
+          {
+            "row_index": 2279,
+            "label": "Sports"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 142,
+            "label": "Sports"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "germans use nokia phones in wireless ticket trial the world #39;s top mobile phone maker nokia said on tuesday its phones would be used in a project to test wir",
+        "train_rows": [
+          {
+            "row_index": 79938,
+            "label": "Sci/Tech"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 4988,
+            "label": "Sci/Tech"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "la. seeks new bridge, elevated highway if you think oil is expensive now, just imagine if hurricane ivan had swung west and come ashore at this bustling oil and",
+        "train_rows": [
+          {
+            "row_index": 79624,
+            "label": "Business"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 4980,
+            "label": "Business"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "life without numbers in a unique amazon tribe 11=2. mathematics doesn #39;t get any more basic than this, but even 11 would stump the brightest minds among the ",
+        "train_rows": [
+          {
+            "row_index": 5871,
+            "label": "Sci/Tech"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 291,
+            "label": "Sci/Tech"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "sec charges hollinger's black with fraud washington (reuters) - u.s. regulators filed fraud charges on monday against former hollinger international inc. &lt;a ",
+        "train_rows": [
+          {
+            "row_index": 91434,
+            "label": "Business"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 5775,
+            "label": "Business"
+          }
+        ]
+      },
+      {
+        "norm_key_preview": "stern to join sirius satellite radio new york - howard stern has long had two words for the federal communications commission - and in 15 months, he can finally",
+        "train_rows": [
+          {
+            "row_index": 52294,
+            "label": "World"
+          }
+        ],
+        "test_rows": [
+          {
+            "row_index": 3303,
+            "label": "World"
+          }
+        ]
+      }
+    ],
+    "train_conflicting_group_count": 22,
+    "train_conflicting_row_count": 44,
+    "train_duplicate_removed_count": 129,
+    "filtering_rules": [
+      "Keep official test split untouched as final evaluation set (unless capped for smoke run).",
+      "Remove any train row whose normalized key matches a test row (reason=test_overlap).",
+      "Remove all rows in train belonging to a normalized key with >1 distinct label (reason=conflicting_label_group).",
+      "For non-conflicting identical normalized keys in train, keep the row with smallest row_index and drop later copies (reason=duplicate_in_train).",
+      "Stratified split 10% of remaining clean train rows as validation with seed=42."
+    ],
+    "removed_counts": {
+      "duplicate_in_train": 129,
+      "conflicting_label_group": 44,
+      "test_overlap": 10
+    }
+  },
+  "final_splits": {
+    "train": {
+      "num_rows": 107835,
+      "class_support": {
+        "World": 26981,
+        "Sports": 26977,
+        "Business": 26952,
+        "Sci/Tech": 26925
+      },
+      "raw_word_length_stats": {
+        "count": 107835,
+        "min": 8,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.87372374460982,
+        "std": 10.117870494585636,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 53.0,
+        "p99": 70.0,
+        "max": 177
+      },
+      "cleaned_word_length_stats": {
+        "count": 107835,
+        "min": 7,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.93353734872722,
+        "std": 10.176227443026741,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 53.0,
+        "p99": 70.0,
+        "max": 177
+      }
+    },
+    "validation": {
+      "num_rows": 11982,
+      "class_support": {
+        "World": 2998,
+        "Sports": 2997,
+        "Business": 2995,
+        "Sci/Tech": 2992
+      },
+      "raw_word_length_stats": {
+        "count": 11982,
+        "min": 9,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.612251710899685,
+        "std": 9.791417222798565,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 52.0,
+        "p99": 68.0,
+        "max": 138
+      },
+      "cleaned_word_length_stats": {
+        "count": 11982,
+        "min": 8,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.67718244032716,
+        "std": 9.864832361282499,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 52.0,
+        "p99": 68.0,
+        "max": 138
+      }
+    },
+    "test": {
+      "num_rows": 7600,
+      "class_support": {
+        "World": 1900,
+        "Sports": 1900,
+        "Business": 1900,
+        "Sci/Tech": 1900
+      },
+      "raw_word_length_stats": {
+        "count": 7600,
+        "min": 11,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.72236842105263,
+        "std": 10.12919307177618,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 52.0,
+        "p99": 69.0,
+        "max": 137
+      },
+      "cleaned_word_length_stats": {
+        "count": 7600,
+        "min": 11,
+        "p05": 23.0,
+        "p25": 32.0,
+        "median": 37.0,
+        "mean": 37.78605263157895,
+        "std": 10.242199352491498,
+        "p75": 43.0,
+        "p90": 48.0,
+        "p95": 52.0,
+        "p99": 69.0,
+        "max": 137
+      }
+    }
+  }
+}

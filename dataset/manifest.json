@@ -1,0 +1,21 @@
+{
+  "spec": {
+    "repo": "fancyzhx/ag_news",
+    "config": null,
+    "folder": "03_news_topics",
+    "splits": [
+      "train",
+      "test"
+    ],
+    "columns": [
+      "text",
+      "label"
+    ]
+  },
+  "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+  "rows": {
+    "train": 120000,
+    "test": 7600
+  },
+  "downloaded_at_utc": "2026-12-04T01:58:19.681744+00:00"
+}

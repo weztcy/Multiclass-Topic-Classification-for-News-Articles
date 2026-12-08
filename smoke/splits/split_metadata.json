@@ -1,0 +1,24 @@
+{
+  "split_id": "e2999ef1e75c0791",
+  "seed": 42,
+  "val_fraction": 0.1,
+  "is_subset": true,
+  "subset_config": {
+    "max_train_rows": 800,
+    "max_val_rows": 200,
+    "max_test_rows": 200
+  },
+  "dataset_repo": "fancyzhx/ag_news",
+  "dataset_revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+  "label_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "counts": {
+    "train": 800,
+    "validation": 200,
+    "test": 200
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "label_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "label_to_id": {
+    "World": 0,
+    "Sports": 1,
+    "Business": 2,
+    "Sci/Tech": 3
+  },
+  "id_to_label": {
+    "0": "World",
+    "1": "Sports",
+    "2": "Business",
+    "3": "Sci/Tech"
+  },
+  "baseline_model": {
+    "experiment_id": "baseline_mnb_word_1_2",
+    "path": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Multiclass Topic Classification for News Articles\\outputs\\smoke\\models\\baseline.joblib",
+    "score_type": "class_probability",
+    "score_description": "Multinomial Naive Bayes posterior class probabilities (predict_proba, summing to 1.0).",
+    "params": {
+      "alpha": 1.0,
+      "word_max_features": 250000,
+      "word_min_df": 1
+    }
+  },
+  "selected_model": {
+    "experiment_id": "baseline_mnb_word_1_2",
+    "path": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Multiclass Topic Classification for News Articles\\outputs\\smoke\\models\\selected_model.joblib",
+    "score_type": "class_probability",
+    "score_description": "Multinomial Naive Bayes posterior class probabilities.",
+    "params": {
+      "alpha": 1.0,
+      "word_max_features": 250000,
+      "word_min_df": 1
+    }
+  },
+  "preprocessing": {
+    "steps": [
+      "Unicode NFKC normalization",
+      "Decode broken numeric entities (e.g., #39; -> ', #36; -> $)",
+      "html.unescape",
+      "Strip HTML markup tags while preserving bracketed tickers",
+      "Convert \\$ -> $ and remaining \\ -> space",
+      "Collapse repeated whitespace"
+    ]
+  }
+}

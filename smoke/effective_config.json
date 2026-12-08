@@ -1,0 +1,37 @@
+{
+  "dataset_repo": "fancyzhx/ag_news",
+  "dataset_revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+  "split_id": "e2999ef1e75c0791",
+  "is_subset": true,
+  "subset_config": {
+    "max_train_rows": 800,
+    "max_val_rows": 200,
+    "max_test_rows": 200
+  },
+  "seed": 42,
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "device": "CPU",
+  "label_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "baseline_experiment": "baseline_mnb_word_1_2",
+  "selected_experiment": "baseline_mnb_word_1_2",
+  "preprocessing": {
+    "steps": [
+      "Unicode NFKC normalization",
+      "Decode broken numeric entities (e.g., #39; -> ', #36; -> $)",
+      "html.unescape",
+      "Strip HTML markup tags while preserving bracketed tickers",
+      "Convert \\$ -> $ and remaining \\ -> space",
+      "Collapse repeated whitespace"
+    ]
+  },
+  "decoding": {
+    "rule": "argmax over class scores (probabilities for baseline, decision margins for LinearSVC)",
+    "thresholds": null
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "split": "test",
+  "split_id": "671603f4da42f9c2",
+  "seed": 42,
+  "is_subset": false,
+  "test_size": 7600,
+  "label_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "rounding_and_units": {
+    "metrics_precision": "6 decimal places (0.0 to 1.0 proportion scale)",
+    "length_unit": "whitespace-delimited words after text preprocessing",
+    "score_definitions": {
+      "baseline": "Multinomial Naive Bayes posterior class probabilities (predict_proba, summing to 1.0).",
+      "selected": "Uncalibrated LinearSVC one-vs-rest decision margins (decision_function). Higher margin indicates greater distance on the positive side of the class hyperplane; values are not probabilities."
+    }
+  },
+  "validation_summary": {
+    "split": "validation",
+    "validation_size": 11982,
+    "baseline": {
+      "experiment_id": "baseline_mnb_word_1_2",
+      "model_family": "MultinomialNB",
+      "feature_mode": "word_1_2",
+      "is_baseline": true,
+      "params_json": "{\"alpha\": 1.0, \"word_max_features\": 250000, \"word_min_df\": 2}",
+      "train_count": 107835,
+      "val_count": 11982,
+      "vocab_size": 250000,
+      "seed": 42,
+      "fit_duration_sec": 20.3842,
+      "val_infer_sec": 3.2113,
+      "infer_ms_per_1k": 268.01,
+      "val_macro_f1": 0.906327,
+      "val_accuracy": 0.90661,
+      "val_f1_world": 0.908998,
+      "val_f1_sports": 0.963485,
+      "val_f1_business": 0.874166,
+      "val_f1_scitech": 0.878661,
+      "score_type": "class_probability",
+      "status": "ok",
+      "warnings": ""
+    },
+    "selected": {
+      "experiment_id": "linearsvc_word_1_2_char_wb_3_5_C1.0",
+      "model_family": "LinearSVC",
+      "feature_mode": "word_1_2_char_wb_3_5",
+      "is_baseline": false,
+      "params_json": "{\"C\": 1.0, \"char_max_features\": 250000, \"char_min_df\": 5, \"max_iter\": 3000, \"word_max_features\": 250000, \"word_min_df\": 2}",
+      "train_count": 107835,
+      "val_count": 11982,
+      "vocab_size": 390910,
+      "seed": 42,
+      "fit_duration_sec": 96.7224,
+      "val_infer_sec": 15.4549,
+      "infer_ms_per_1k": 1289.84,
+      "val_macro_f1": 0.928969,
+      "val_accuracy": 0.92906,
+      "val_f1_world": 0.93083,
+      "val_f1_sports": 0.97669,
+      "val_f1_business": 0.902913,
+      "val_f1_scitech": 0.905441,
+      "score_type": "svm_decision_margin",
+      "status": "ok",
+      "warnings": ""
+    }
+  },
+  "length_bucket_definition": {
+    "source_split": "train",
+    "train_count": 107835,
+    "tertile_cutoffs_words": {
+      "p33_3": 34,
+      "p66_7": 41
+    },
+    "buckets": [
+      "short (<= 34 words)",
+      "medium (35-41 words)",
+      "long (> 41 words)"
+    ],
+    "test_bucket_counts": {
+      "short (<= 34 words)": 2843,
+      "long (> 41 words)": 2313,
+      "medium (35-41 words)": 2444
+    }
+  },
+  "test_evaluation": {
+    "baseline": {
+      "experiment_id": "baseline_mnb_word_1_2",
+      "score_type": "class_probability",
+      "overall": {
+        "num_examples": 7600,
+        "macro_f1": 0.901433,
+        "accuracy": 0.901711,
+        "per_class": {
+          "World": {
+            "precision": 0.920867,
+            "recall": 0.894211,
+            "f1": 0.907343,
+            "support": 1900
+          },
+          "Sports": {
+            "precision": 0.944049,
+            "recall": 0.976842,
+            "f1": 0.960166,
+            "support": 1900
+          },
+          "Business": {
+            "precision": 0.871383,
+            "recall": 0.855789,
+            "f1": 0.863516,
+            "support": 1900
+          },
+          "Sci/Tech": {
+            "precision": 0.869475,
+            "recall": 0.88,
+            "f1": 0.874706,
+            "support": 1900
+          }
+        },
+        "confusion_matrix_counts": [
+          [
+            1699,
+            62,
+            91,
+            48
+          ],
+          [
+            22,
+            1856,
+            10,
+            12
+          ],
+          [
+            62,
+            21,
+            1626,
+            191
+          ],
+          [
+            62,
+            27,
+            139,
+            1672
+          ]
+        ],
+        "confusion_matrix_row_normalized": [
+          [
+            0.894211,
+            0.032632,
+            0.047895,
+            0.025263
+          ],
+          [
+            0.011579,
+            0.976842,
+            0.005263,
+            0.006316
+          ],
+          [
+            0.032632,
+            0.011053,
+            0.855789,
+            0.100526
+          ],
+          [
+            0.032632,
+            0.014211,
+            0.073158,
+            0.88
+          ]
+        ],
+        "top_directed_confusions": [
+          {
+            "true_label": "Business",
+            "pred_label": "Sci/Tech",
+            "count": 191,
+            "true_support": 1900,
+            "row_error_rate": 0.100526
+          },
+          {
+            "true_label": "Sci/Tech",
+            "pred_label": "Business",
+            "count": 139,
+            "true_support": 1900,
+            "row_error_rate": 0.073158
+          },
+          {
+            "true_label": "World",
+            "pred_label": "Business",
+            "count": 91,
+            "true_support": 1900,
+            "row_error_rate": 0.047895
+          },
+          {
+            "true_label": "World",
+            "pred_label": "Sports",
+            "count": 62,
+            "true_support": 1900,
+            "row_error_rate": 0.032632
+          },
+          {
+            "true_label": "Business",
+            "pred_label": "World",
+            "count": 62,
+            "true_support": 1900,
+            "row_error_rate": 0.032632
+          },
+          {
+            "true_label": "Sci/Tech",
+            "pred_label": "World",
+            "count": 62,
+            "true_support": 1900,
+            "row_error_rate": 0.032632
+          }
+        ],
+        "top_undirected_confused_pairs": [
+          {
+            "pair": "Business <-> Sci/Tech",
+            "topic_a": "Business",
+            "topic_b": "Sci/Tech",
+            "a_as_b": 191,
+            "b_as_a": 139,
+            "total_confusions": 330,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.086842
+          },
+          {
+            "pair": "World <-> Business",
+            "topic_a": "World",
+            "topic_b": "Business",
+            "a_as_b": 91,
+            "b_as_a": 62,
+            "total_confusions": 153,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.040263
+          },
+          {
+            "pair": "World <-> Sci/Tech",
+            "topic_a": "World",
+            "topic_b": "Sci/Tech",
+            "a_as_b": 48,
+            "b_as_a": 62,
+            "total_confusions": 110,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.028947
+          },
+          {
+            "pair": "World <-> Sports",
+            "topic_a": "World",
+            "topic_b": "Sports",
+            "a_as_b": 62,
+            "b_as_a": 22,
+            "total_confusions": 84,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.022105
+          },
+          {
+            "pair": "Sports <-> Sci/Tech",
+            "topic_a": "Sports",
+            "topic_b": "Sci/Tech",
+            "a_as_b": 12,
+            "b_as_a": 27,
+            "total_confusions": 39,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.010263
+          },
+          {
+            "pair": "Sports <-> Business",
+            "topic_a": "Sports",
+            "topic_b": "Business",
+            "a_as_b": 10,
+            "b_as_a": 21,
+            "total_confusions": 31,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.008158
+          }
+        ]
+      },
+      "length_buckets": {
+        "short (<= 34 words)": {
+          "count": 2843,
+          "macro_f1": 0.887558,
+          "accuracy": 0.889905
+        },
+        "medium (35-41 words)": {
+          "count": 2444,
+          "macro_f1": 0.908994,
+          "accuracy": 0.909165
+        },
+        "long (> 41 words)": {
+          "count": 2313,
+          "macro_f1": 0.907601,
+          "accuracy": 0.908344
+        }
+      }
+    },
+    "selected": {
+      "experiment_id": "linearsvc_word_1_2_char_wb_3_5_C1.0",
+      "score_type": "svm_decision_margin",
+      "overall": {
+        "num_examples": 7600,
+        "macro_f1": 0.929608,
+        "accuracy": 0.929737,
+        "per_class": {
+          "World": {
+            "precision": 0.939103,
+            "recall": 0.925263,
+            "f1": 0.932131,
+            "support": 1900
+          },
+          "Sports": {
+            "precision": 0.96646,
+            "recall": 0.985789,
+            "f1": 0.976029,
+            "support": 1900
+          },
+          "Business": {
+            "precision": 0.908125,
+            "recall": 0.9,
+            "f1": 0.904044,
+            "support": 1900
+          },
+          "Sci/Tech": {
+            "precision": 0.904562,
+            "recall": 0.907895,
+            "f1": 0.906225,
+            "support": 1900
+          }
+        },
+        "confusion_matrix_counts": [
+          [
+            1758,
+            41,
+            56,
+            45
+          ],
+          [
+            10,
+            1873,
+            10,
+            7
+          ],
+          [
+            48,
+            12,
+            1710,
+            130
+          ],
+          [
+            56,
+            12,
+            107,
+            1725
+          ]
+        ],
+        "confusion_matrix_row_normalized": [
+          [
+            0.925263,
+            0.021579,
+            0.029474,
+            0.023684
+          ],
+          [
+            0.005263,
+            0.985789,
+            0.005263,
+            0.003684
+          ],
+          [
+            0.025263,
+            0.006316,
+            0.9,
+            0.068421
+          ],
+          [
+            0.029474,
+            0.006316,
+            0.056316,
+            0.907895
+          ]
+        ],
+        "top_directed_confusions": [
+          {
+            "true_label": "Business",
+            "pred_label": "Sci/Tech",
+            "count": 130,
+            "true_support": 1900,
+            "row_error_rate": 0.068421
+          },
+          {
+            "true_label": "Sci/Tech",
+            "pred_label": "Business",
+            "count": 107,
+            "true_support": 1900,
+            "row_error_rate": 0.056316
+          },
+          {
+            "true_label": "World",
+            "pred_label": "Business",
+            "count": 56,
+            "true_support": 1900,
+            "row_error_rate": 0.029474
+          },
+          {
+            "true_label": "Sci/Tech",
+            "pred_label": "World",
+            "count": 56,
+            "true_support": 1900,
+            "row_error_rate": 0.029474
+          },
+          {
+            "true_label": "Business",
+            "pred_label": "World",
+            "count": 48,
+            "true_support": 1900,
+            "row_error_rate": 0.025263
+          },
+          {
+            "true_label": "World",
+            "pred_label": "Sci/Tech",
+            "count": 45,
+            "true_support": 1900,
+            "row_error_rate": 0.023684
+          }
+        ],
+        "top_undirected_confused_pairs": [
+          {
+            "pair": "Business <-> Sci/Tech",
+            "topic_a": "Business",
+            "topic_b": "Sci/Tech",
+            "a_as_b": 130,
+            "b_as_a": 107,
+            "total_confusions": 237,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.062368
+          },
+          {
+            "pair": "World <-> Business",
+            "topic_a": "World",
+            "topic_b": "Business",
+            "a_as_b": 56,
+            "b_as_a": 48,
+            "total_confusions": 104,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.027368
+          },
+          {
+            "pair": "World <-> Sci/Tech",
+            "topic_a": "World",
+            "topic_b": "Sci/Tech",
+            "a_as_b": 45,
+            "b_as_a": 56,
+            "total_confusions": 101,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.026579
+          },
+          {
+            "pair": "World <-> Sports",
+            "topic_a": "World",
+            "topic_b": "Sports",
+            "a_as_b": 41,
+            "b_as_a": 10,
+            "total_confusions": 51,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.013421
+          },
+          {
+            "pair": "Sports <-> Business",
+            "topic_a": "Sports",
+            "topic_b": "Business",
+            "a_as_b": 10,
+            "b_as_a": 12,
+            "total_confusions": 22,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.005789
+          },
+          {
+            "pair": "Sports <-> Sci/Tech",
+            "topic_a": "Sports",
+            "topic_b": "Sci/Tech",
+            "a_as_b": 7,
+            "b_as_a": 12,
+            "total_confusions": 19,
+            "combined_support": 3800,
+            "pair_confusion_rate": 0.005
+          }
+        ]
+      },
+      "length_buckets": {
+        "short (<= 34 words)": {
+          "count": 2843,
+          "macro_f1": 0.91565,
+          "accuracy": 0.917693
+        },
+        "medium (35-41 words)": {
+          "count": 2444,
+          "macro_f1": 0.931391,
+          "accuracy": 0.932079
+        },
+        "long (> 41 words)": {
+          "count": 2313,
+          "macro_f1": 0.941416,
+          "accuracy": 0.942067
+        }
+      }
+    },
+    "comparison": {
+      "macro_f1_delta": 0.028175,
+      "accuracy_delta": 0.028026,
+      "selected_beats_baseline": true
+    }
+  },
+  "recomputation_verification": {
+    "baseline": {
+      "macro_f1": 0.901433,
+      "accuracy": 0.901711,
+      "verified": true
+    },
+    "selected": {
+      "macro_f1": 0.929608,
+      "accuracy": 0.929737,
+      "verified": true
+    }
+  },
+  "error_inspection": {
+    "selection_rule": "For the top 2 undirected confused topic pairs, deterministically select: (1) top high-margin error in each direction, (2) 1 borderline-margin error, and (3) 1 high-margin correct prediction from each topic in the pair.",
+    "examples": [
+      {
+        "pair": "Business <-> Sci/Tech",
+        "case_type": "error_high_confidence",
+        "direction": "Business -> Sci/Tech",
+        "example_id": "test:5129",
+        "true_label": "Business",
+        "pred_label": "Sci/Tech",
+        "margin_or_score_gap": 4.0278,
+        "scores": {
+          "World": -1.9562,
+          "Sports": -2.1762,
+          "Business": -1.6397,
+          "Sci/Tech": 2.3881
+        },
+        "text_cleaned": "Product Previews palmOneUpgrades Treo With Faster Chip, Better Display With more than 600,000 units shipped, the Treo 600 is one of the big smartphone success stories. Last week, palmOne introduced the follow-on Treo 650 with a higher resolution 320-by-320-pixel TFT screen, which the company claims increases the visible area of the display and makes pictures and documents much clearer. The 650 also carries a removable battery; 32MB of flash memory, and a faster 312MHz, Intel XScale processor. Improved multimedia features include a built-in MP3 player, a digital camera with improved low-light capabilities, as well as video capture and playback functionality. Products are expected to ship by years end from some carriers who will add their own services, and will be priced at about $499. Treo 650, palmOne"
+      },
+      {
+        "pair": "Business <-> Sci/Tech",
+        "case_type": "error_borderline",
+        "direction": "Business -> Sci/Tech",
+        "example_id": "test:5051",
+        "true_label": "Business",
+        "pred_label": "Sci/Tech",
+        "margin_or_score_gap": 0.003,
+        "scores": {
+          "World": -0.8144,
+          "Sports": -1.3624,
+          "Business": -0.2545,
+          "Sci/Tech": -0.2514
+        },
+        "text_cleaned": "Delta 's Aborted Crash Landing If you 've ever been in an airplane that has to abort a landing, you know that it is a completely hair-raising, disorienting experience."
+      },
+      {
+        "pair": "Business <-> Sci/Tech",
+        "case_type": "error_high_confidence",
+        "direction": "Sci/Tech -> Business",
+        "example_id": "test:4097",
+        "true_label": "Sci/Tech",
+        "pred_label": "Business",
+        "margin_or_score_gap": 3.8033,
+        "scores": {
+          "World": -1.5246,
+          "Sports": -1.6866,
+          "Business": 1.8879,
+          "Sci/Tech": -1.9155
+        },
+        "text_cleaned": "Greenspan: Debt, home prices not dangerous The record level of debt carried by American households and soaring home prices do not appear to represent serious threats to the US economy, Federal Reserve Chairman Alan Greenspan said Tuesday."
+      },
+      {
+        "pair": "Business <-> Sci/Tech",
+        "case_type": "error_borderline",
+        "direction": "Sci/Tech -> Business",
+        "example_id": "test:3610",
+        "true_label": "Sci/Tech",
+        "pred_label": "Business",
+        "margin_or_score_gap": 0.0021,
+        "scores": {
+          "World": -1.2106,
+          "Sports": -1.5418,
+          "Business": -0.0506,
+          "Sci/Tech": -0.0527
+        },
+        "text_cleaned": "Dell recalls four million power adaptors About 4.4 million AC adapters sold worldwide with Dell notebooks between September 1998 and February 2002 were recalled on Friday because of a risk of overheating, which could lead to a fire or electrical shock, according to Dell."
+      },
+      {
+        "pair": "Business <-> Sci/Tech",
+        "case_type": "correct_representative",
+        "direction": "Business -> Business",
+        "example_id": "test:3201",
+        "true_label": "Business",
+        "pred_label": "Business",
+        "scores": {
+          "World": -2.3503,
+          "Sports": -2.2632,
+          "Business": 3.1026,
+          "Sci/Tech": -2.5524
+        },
+        "text_cleaned": "Acuity Earnings Rise on Improved Demand CHICAGO (Reuters) - Acuity Brands Inc. AYI.N , a maker of lighting products and specialty chemicals, on Tuesday said quarterly profit rose 87 percent due to improved sales, lower operating expenses and a lower tax rate."
+      },
+      {
+        "pair": "Business <-> Sci/Tech",
+        "case_type": "correct_representative",
+        "direction": "Sci/Tech -> Sci/Tech",
+        "example_id": "test:3623",
+        "true_label": "Sci/Tech",
+        "pred_label": "Sci/Tech",
+        "scores": {
+          "World": -1.87,
+          "Sports": -2.9798,
+          "Business": -2.742,
+          "Sci/Tech": 3.4318
+        },
+        "text_cleaned": "SGI to Ship Intel Linux Workstation (Ziff Davis) Ziff Davis - Silicon Graphics Inc. will ship a new ultra high performance Intel Itanium-based Linux workstation designed for scientific and medical applications."
+      },
+      {
+        "pair": "World <-> Business",
+        "case_type": "error_high_confidence",
+        "direction": "World -> Business",
+        "example_id": "test:5740",
+        "true_label": "World",
+        "pred_label": "Business",
+        "margin_or_score_gap": 3.9517,
+        "scores": {
+          "World": -2.2227,
+          "Sports": -2.2372,
+          "Business": 1.729,
+          "Sci/Tech": -1.4125
+        },
+        "text_cleaned": "Dow Jones Agrees to Buy MarketWatch in $519 Million Deal Dow Jones Company, the publisher of The Wall Street Journal, has agreed to buy MarketWatch, the parent company of the financial news Web site CBS MarketWatch, for approximately $519 million, the companies said today."
+      },
+      {
+        "pair": "World <-> Business",
+        "case_type": "error_borderline",
+        "direction": "World -> Business",
+        "example_id": "test:3863",
+        "true_label": "World",
+        "pred_label": "Business",
+        "margin_or_score_gap": 0.0159,
+        "scores": {
+          "World": -0.4733,
+          "Sports": -1.5082,
+          "Business": -0.4575,
+          "Sci/Tech": -0.945
+        },
+        "text_cleaned": "India, Russia must work together on new tech: Putin BANGALORE, DEC 5: Russian President Vladimir Putin has called upon India and Russia to work together on innovative technologies with younger generation taking the lead."
+      },
+      {
+        "pair": "World <-> Business",
+        "case_type": "error_high_confidence",
+        "direction": "Business -> World",
+        "example_id": "test:7228",
+        "true_label": "Business",
+        "pred_label": "World",
+        "margin_or_score_gap": 3.099,
+        "scores": {
+          "World": 1.4972,
+          "Sports": -1.4232,
+          "Business": -1.6018,
+          "Sci/Tech": -1.9311
+        },
+        "text_cleaned": "Indonesian diplomats asked to help improve RI 's bad image JAKARTA (Antara): President Susilo Yudhoyono asked Indonesian diplomats on Monday to help the government improve Indonesia 's bad image."
+      },
+      {
+        "pair": "World <-> Business",
+        "case_type": "error_borderline",
+        "direction": "Business -> World",
+        "example_id": "test:4065",
+        "true_label": "Business",
+        "pred_label": "World",
+        "margin_or_score_gap": 0.0181,
+        "scores": {
+          "World": -0.0474,
+          "Sports": -1.4894,
+          "Business": -0.0656,
+          "Sci/Tech": -1.1978
+        },
+        "text_cleaned": "GM Protests Spread Across Europe Tens of thousands of General Motors workers across Europe were set to stop working on Tuesday in a sign of solidarity with their German colleagues, who face massive job cuts."
+      },
+      {
+        "pair": "World <-> Business",
+        "case_type": "correct_representative",
+        "direction": "World -> World",
+        "example_id": "test:3504",
+        "true_label": "World",
+        "pred_label": "World",
+        "scores": {
+          "World": 4.1235,
+          "Sports": -2.6321,
+          "Business": -3.4861,
+          "Sci/Tech": -2.5533
+        },
+        "text_cleaned": "Militia to Hand Weapons to Iraq Police BAGHDAD, Iraq - Followers of radical Shiite cleric Muqtada al-Sadr said Saturday they will begin handing weapons over to Iraqi police next week in a major step toward ending weeks of fighting with American soldiers in Baghdad's Sadr City district. Meanwhile, there were reports that British hostage Kenneth Bigley tried to escape before he was beheaded..."
+      },
+      {
+        "pair": "World <-> Business",
+        "case_type": "correct_representative",
+        "direction": "Business -> Business",
+        "example_id": "test:3201",
+        "true_label": "Business",
+        "pred_label": "Business",
+        "scores": {
+          "World": -2.3503,
+          "Sports": -2.2632,
+          "Business": 3.1026,
+          "Sci/Tech": -2.5524
+        },
+        "text_cleaned": "Acuity Earnings Rise on Improved Demand CHICAGO (Reuters) - Acuity Brands Inc. AYI.N , a maker of lighting products and specialty chemicals, on Tuesday said quarterly profit rose 87 percent due to improved sales, lower operating expenses and a lower tax rate."
+      }
+    ]
+  }
+}
